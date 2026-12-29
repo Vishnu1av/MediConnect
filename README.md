@@ -339,7 +339,7 @@ Through this project, I gained practical experience in:
 
 **Project:** MediConnect – Hospital Appointment Automation System
 
-**GitHub:** https://github.com/YOUR_USERNAME
+**GitHub:** https://github.com/Vishnu1av
 
 ---
 
