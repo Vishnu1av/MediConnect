@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect | Hospital Appointment Booking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8fb;
+            color: #263445;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            color: #087e8b;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #263445;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #34495e;
+            margin-left: 25px;
+            font-weight: 600;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #087e8b, #07566d);
+            color: white;
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        .booking-card h2 {
+            color: #087e8b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            padding: 13px;
+            border: 1px solid #d8e0e8;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #087e8b;
+            box-shadow: 0 0 0 2px rgba(8, 126, 139, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 7px;
+            background: #087e8b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #06616c;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            display: none;
+            padding: 14px;
+            margin-top: 18px;
+            border-radius: 7px;
+            line-height: 1.5;
+        }
+
+        .success {
+            display: block !important;
+            background: #e5f7ed;
+            color: #176b3a;
+        }
+
+        .error {
+            display: block !important;
+            background: #fdeaea;
+            color: #a52b2b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            background: white;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .booking-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Medi<span>Connect</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#booking">Book Appointment</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Your Health, Our Priority</h1>
+        <p>
+            Quality healthcare made simple.<br>
+            Book your hospital appointment online with MediConnect.
+        </p>
+    </section>
+
+    <main class="container" id="booking">
+        <div class="booking-card">
+
+            <h2>Book Your Appointment</h2>
+            <p class="subtitle">
+                Enter your details to find an available doctor and appointment slot.
+            </p>
+
+            <form id="appointmentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="fullName">Patient Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">WhatsApp Number</label>
+                        <input type="tel" id="phone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialty">Department</label>
+                        <select id="specialty" required>
+                            <option value="">Select Department</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="General Medicine">General Medicine</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredDate">Preferred Date</label>
+                        <input type="date" id="preferredDate" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="preferredTime">Preferred Time</label>
+                        <select id="preferredTime" required>
+                            <option value="">Select Preferred Time</option>
+                            <option value="Morning">Morning</option>
+                            <option value="Afternoon">Afternoon</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Book Appointment
+                </button>
+
+                <div id="message" role="status" aria-live="polite"></div>
+
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 MediConnect. All Rights Reserved.</p>
+        <p>Smart Hospital Appointment Management System</p>
+    </footer>
+
+    <script>
+        // Replace this with your n8n Production Webhook URL.
+        const WEBHOOK_URL = "https://healthcaresystem.app.n8n.cloud/webhook-test/945d6232-e75d-498a-9c5b-a93d33dab4ef";
+
+        const form = document.getElementById("appointmentForm");
+        const button = document.getElementById("submitButton");
+        const message = document.getElementById("message");
+        const dateInput = document.getElementById("preferredDate");
+
+        // Prevent selecting past dates.
+        const today = new Date();
+        const localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localToday;
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            message.className = "";
+            message.style.display = "none";
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const requestData = {
+                fullName: document.getElementById("fullName").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                specialty: document.getElementById("specialty").value,
+                preferredDate: document.getElementById("preferredDate").value,
+                preferredTime: document.getElementById("preferredTime").value
+            };
+
+            if (!/^[0-9]{10}$/.test(requestData.phone)) {
+                message.textContent = "Please enter a valid 10-digit mobile number.";
+                message.className = "error";
+                return;
+            }
+
+            if (WEBHOOK_URL === "YOUR_WORKFLOW_URL") {
+                message.textContent = "Please configure your n8n Webhook URL first.";
+                message.className = "error";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Processing Appointment...";
+
+            try {
+
+                const response = await fetch(WEBHOOK_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(requestData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Unable to process appointment.");
+                }
+
+                if (result.success) {
+
+                    message.textContent =
+                        result.message || "Your appointment request was processed successfully.";
+
+                    message.className = "success";
+                    form.reset();
+                    dateInput.min = localToday;
+
+                } else {
+
+                    message.textContent =
+                        result.message || "Unable to book your appointment.";
+
+                    message.className = "error";
+                }
+
+            } catch (error) {
+
+                message.textContent =
+                    "Connection failed: " + error.message;
+
+                message.className = "error";
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Book Appointment";
+
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>
