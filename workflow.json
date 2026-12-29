@@ -1,0 +1,1032 @@
+{
+  "name": "MediConnect_GoogleSheets_Integration.",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "MediConnect_Hospital_DB_up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 849011175,
+          "mode": "list",
+          "cachedResultName": "Schedules",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=849011175"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -464,
+        -144
+      ],
+      "id": "4ca84fab-7309-4ca5-90f3-31c29a50eef3",
+      "name": "Schedules"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "MediConnect_Hospital_DB_up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1358348951,
+          "mode": "list",
+          "cachedResultName": "Doctors",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1358348951"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -464,
+        -336
+      ],
+      "id": "092caeea-d8d8-4090-b7ab-ea8452861eb7",
+      "name": "Doctors"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "MediConnect_Hospital_DB_up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 82726273,
+          "mode": "list",
+          "cachedResultName": "Patients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=82726273"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -240,
+        32
+      ],
+      "id": "17d02b1e-747e-4b87-8503-1e2e159c7ca6",
+      "name": "Patients"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "MediConnect_Hospital_DB_up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1670233485,
+          "mode": "list",
+          "cachedResultName": "Appointments",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1670233485"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        192
+      ],
+      "id": "94479cda-b235-43f0-a992-d981fd459e6e",
+      "name": "Appointments"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "REPLACE_WITH_YOUR_WEBHOOK_PATH",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -912,
+        128
+      ],
+      "id": "92ceb3df-b35a-4163-af88-6334e25f79f4",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "7e25fdca-6be2-4a12-98e3-3cf8ffc61cdf",
+              "leftValue": "={{ $json.body.fullName }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "1e6d4ef6-b00a-4bc6-8ae1-507281fa4194",
+              "leftValue": "={{ $json.body.phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b96ab14d-c05b-4da7-9617-980f4adbc684",
+              "leftValue": "={{ $json.body.specialty }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "9b33547d-7ef4-46c5-b8f3-27cf11ab448c",
+              "leftValue": "={{ $json.body.preferredDate }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "5a51a697-73b5-4931-9585-eb2ca0e7440c",
+              "leftValue": "={{ $json.body.preferredTime }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -688,
+        128
+      ],
+      "id": "8abd7564-be99-4197-b099-0890b73271f9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"success\": false,\n  \"message\": \"Please provide all required appointment details.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -464,
+        480
+      ],
+      "id": "20065db6-b2f4-4c8b-a4a0-d85f812cc790",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"success\": true,\n  \"message\": \"Your appointment request has been received successfully.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -912,
+        704
+      ],
+      "id": "7e4da5ee-8e7a-4771-841c-a1fb9737b092",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        -240,
+        -240
+      ],
+      "id": "56064dd7-7f39-427c-beb7-42c125460023",
+      "name": "merge doctors and schedules"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        -16,
+        -144
+      ],
+      "id": "d16a0b73-2d4f-4763-8eb2-39e0fb1a28dd",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "rows = [item[\"json\"] for item in _items]\n\n# Extract website request\nrequest_data = next(\n    (row[\"body\"] for row in rows if \"body\" in row),\n    {}\n)\n\n# Extract hospital records\ndoctors = [\n    row for row in rows\n    if row.get(\"doctor_id\")\n    and not row.get(\"schedule_id\")\n    and not row.get(\"appointment_id\")\n]\n\nschedules = [\n    row for row in rows\n    if row.get(\"schedule_id\")\n]\n\npatients = [\n    row for row in rows\n    if row.get(\"patient_id\")\n    and not row.get(\"appointment_id\")\n]\n\nappointments = [\n    row for row in rows\n    if row.get(\"appointment_id\")\n]\n\nreturn [\n    {\n        \"json\": {\n            \"request\": request_data,\n            \"doctors\": doctors,\n            \"schedules\": schedules,\n            \"patients\": patients,\n            \"appointments\": appointments\n        }\n    }\n]\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        32
+      ],
+      "id": "520367f7-2237-4be3-adcb-5f975e506725",
+      "name": "prepare hospital data"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        208,
+        -48
+      ],
+      "id": "9bec7ea2-4edb-401d-81ee-e58d880e19c5",
+      "name": "merge all data"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        432,
+        32
+      ],
+      "id": "cbe1806f-ff6b-465d-9650-16e7e240c8a8",
+      "name": "merge hospital data and request's"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "data = _items[0][\"json\"]\n\nrequest = data[\"request\"]\ndoctors = data[\"doctors\"]\nschedules = data[\"schedules\"]\nappointments = data[\"appointments\"]\npatients = data[\"patients\"]\n\n# Find active doctor\ndoctor = next(\n    (\n        d for d in doctors\n        if d[\"department\"].lower() == request[\"specialty\"].lower()\n        and d[\"status\"] == \"Active\"\n    ),\n    None\n)\n\nif not doctor:\n    result = {\n        \"success\": False,\n        \"message\": \"No active doctor found for this department.\"\n    }\n\nelse:\n    # Calculate weekday without datetime\n    year, month, day = map(\n        int, request[\"preferredDate\"].split(\"-\")\n    )\n\n    days = [\"Monday\", \"Tuesday\", \"Wednesday\",\n            \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]\n\n    adjusted_month = month\n    adjusted_year = year\n\n    if adjusted_month < 3:\n        adjusted_month += 12\n        adjusted_year -= 1\n\n    k = adjusted_year % 100\n    j = adjusted_year // 100\n\n    h = (\n        day + (13 * (adjusted_month + 1)) // 5\n        + k + k // 4 + j // 4 + 5 * j\n    ) % 7\n\n    requested_day = days[(h + 5) % 7]\n\n    # Find doctor's schedule\n    schedule = next(\n        (\n            s for s in schedules\n            if s[\"doctor_id\"] == doctor[\"doctor_id\"]\n            and s[\"day\"].lower() == requested_day.lower()\n            and s[\"status\"] == \"Active\"\n        ),\n        None\n    )\n\n    if not schedule:\n        result = {\n            \"success\": False,\n            \"message\": f\"{doctor['doctor_name']} is not available on {requested_day}.\"\n        }\n\n    else:\n        start = int(schedule[\"start_time\"][:2]) * 60 + int(schedule[\"start_time\"][3:])\n        end = int(schedule[\"end_time\"][:2]) * 60 + int(schedule[\"end_time\"][3:])\n        duration = int(schedule[\"slot_duration\"])\n\n        slots = []\n\n        while start + duration <= end:\n            slot_start = f\"{start // 60:02d}:{start % 60:02d}\"\n            slot_end_minutes = start + duration\n            slot_end = f\"{slot_end_minutes // 60:02d}:{slot_end_minutes % 60:02d}\"\n\n            booked = any(\n                a[\"doctor_id\"] == doctor[\"doctor_id\"]\n                and a[\"appointment_date\"] == request[\"preferredDate\"]\n                and a[\"start_time\"] == slot_start\n                and a[\"status\"] == \"Confirmed\"\n                for a in appointments\n            )\n\n            if not booked:\n                slots.append({\n                    \"start_time\": slot_start,\n                    \"end_time\": slot_end\n                })\n\n            start += duration\n\n        # Filter Morning/Afternoon preferences\n        if request[\"preferredTime\"].lower() == \"morning\":\n            slots = [s for s in slots if int(s[\"start_time\"][:2]) < 12]\n        elif request[\"preferredTime\"].lower() == \"afternoon\":\n            slots = [s for s in slots if int(s[\"start_time\"][:2]) >= 12]\n\n        result = {\n            \"success\": bool(slots),\n            \"message\": \"Available slots found.\" if slots else \"No available slots.\",\n            \"doctor\": doctor,\n            \"appointment_date\": request[\"preferredDate\"],\n            \"requested_day\": requested_day,\n            \"preferred_time\": request[\"preferredTime\"],\n            \"available_slots\": slots\n        }\nresult[\"request\"] = request\nresult[\"patients\"] = patients\n\nreturn [{\"json\": result}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        32
+      ],
+      "id": "e149cc9a-77d6-4b28-86cf-70fa9dae6d62",
+      "name": "validate appointment request"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "data = _items[0][\"json\"]\n\nif not data[\"success\"]:\n    result = data\n\nelif not data[\"available_slots\"]:\n    result = {\n        \"success\": False,\n        \"message\": \"No appointment slots available.\"\n    }\n\nelse:\n    selected_slot = data[\"available_slots\"][0]\n\n    result = {\n    \"success\": True,\n    \"message\": \"Appointment slot selected successfully.\",\n    \"doctor\": data[\"doctor\"],\n    \"appointment_date\": data[\"appointment_date\"],\n    \"start_time\": selected_slot[\"start_time\"],\n    \"end_time\": selected_slot[\"end_time\"],\n    \"consultation_fee\": data[\"doctor\"][\"consultation_fee\"],\n    \"preferred_time\": data[\"preferred_time\"],\n    \"request\": data[\"request\"],\n    \"patients\": data[\"patients\"]\n}\n\nreturn [{\"json\": result}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        32
+      ],
+      "id": "39be450a-3b21-41ea-8179-5a057274fdc5",
+      "name": "select appointment slot"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "data = _items[0][\"json\"]\n\nrequest = data[\"request\"]\npatients = data[\"patients\"]\n\nphone = str(request[\"phone\"]).strip()\n\nexisting_patient = next(\n    (\n        p for p in patients\n        if str(p.get(\"whatsapp_number\", \"\")).strip() == phone\n        and p.get(\"status\") == \"Active\"\n    ),\n    None\n)\n\nif existing_patient:\n    result = {\n        \"success\": True,\n        \"message\": \"Existing patient found.\",\n        \"patient_id\": existing_patient[\"patient_id\"],\n        \"patient_name\": existing_patient[\"patient_name\"],\n        \"phone\": phone,\n        \"is_new_patient\": False,\n        \"appointment\": data\n    }\n\nelse:\n    result = {\n        \"success\": True,\n        \"message\": \"New patient. Registration required.\",\n        \"patient_name\": request[\"fullName\"],\n        \"phone\": phone,\n        \"is_new_patient\": True,\n        \"appointment\": data\n    }\n\nreturn [{\"json\": result}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1328,
+        32
+      ],
+      "id": "8e7868d4-5a5e-4dc7-8efb-794a2f953067",
+      "name": "Find Existing Patient"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "data = _items[0][\"json\"]\n\nif data[\"is_new_patient\"]:\n    patients = data[\"appointment\"][\"patients\"]\n\n    patient_numbers = [\n        int(p[\"patient_id\"][1:])\n        for p in patients\n        if p.get(\"patient_id\", \"\").startswith(\"P\")\n        and p[\"patient_id\"][1:].isdigit()\n    ]\n\n    next_number = max(patient_numbers, default=0) + 1\n\n    patient_id = f\"P{next_number:03d}\"\n\n    patient_record = {\n        \"patient_id\": patient_id,\n        \"patient_name\": data[\"patient_name\"],\n        \"whatsapp_number\": data[\"phone\"],\n        \"created_at\": \"2026-12-28T20:00:00+05:30\",\n        \"status\": \"Active\"\n    }\n\nelse:\n    patient_id = data[\"patient_id\"]\n    patient_record = None\n\nresult = {\n    \"success\": True,\n    \"patient_id\": patient_id,\n    \"is_new_patient\": data[\"is_new_patient\"],\n    \"patient_record\": patient_record,\n    \"appointment\": data[\"appointment\"]\n}\n\nreturn [{\"json\": result}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1552,
+        32
+      ],
+      "id": "22d9ab1e-3951-4a65-baf7-d7ae0e64b386",
+      "name": "Prepare Patient Record"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "MediConnect_Hospital_DB_up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 82726273,
+          "mode": "list",
+          "cachedResultName": "Patients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=82726273"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "patient_id": "={{ String($json.patient_record.patient_id).replace(/\\s/g, '') }}",
+            "patient_name": "={{ String($json.patient_record.patient_name).trim() }}",
+            "whatsapp_number": "={{ String($json.patient_record.whatsapp_number).trim() }}",
+            "created_at": "={{ String($json.patient_record.created_at).trim() }}",
+            "status": "={{ String($json.patient_record.status).trim() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "patient_id",
+              "displayName": "patient_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "patient_name",
+              "displayName": "patient_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "whatsapp_number",
+              "displayName": "whatsapp_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2000,
+        -48
+      ],
+      "id": "755d6027-2f02-4952-8226-12c5874233c8",
+      "name": "Register new patinet"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "fe638c89-e0dc-410b-b4e9-b98b73cfad94",
+              "leftValue": "={{ $json.is_new_patient }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1776,
+        32
+      ],
+      "id": "cf282719-56f4-4716-900d-8afdf44dec5e",
+      "name": "New patient"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        2224,
+        32
+      ],
+      "id": "bae0322a-1fb1-4dbf-8bfe-b77fc6844300",
+      "name": "merge patient regestration"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "data = _items[0][\"json\"]\n\nappointment = data[\"appointment\"]\n\nexisting_appointments = [\n    item[\"json\"]\n    for item in _items[1:]\n    if item[\"json\"].get(\"appointment_id\")\n]\n\nif not appointment[\"success\"]:\n    result = {\n        \"success\": False,\n        \"message\": appointment[\"message\"]\n    }\n\nelse:\n    appointment_numbers = []\n\n    for a in existing_appointments:\n        existing_id = str(\n            a.get(\"appointment_id\", \"\")\n        ).strip()\n\n        if existing_id.startswith(\"MC\") and existing_id[2:].isdigit():\n            appointment_numbers.append(\n                int(existing_id[2:])\n            )\n\n    next_number = max(\n        appointment_numbers,\n        default=1000\n    ) + 1\n\n    appointment_id = f\"MC{next_number}\"\n\n    result = {\n        \"success\": True,\n        \"email\": appointment[\"request\"].get(\"email\", \"\"),\n        \"appointment_record\": {\n            \"appointment_id\": appointment_id,\n            \"patient_id\": data[\"patient_id\"],\n            \"doctor_id\": appointment[\"doctor\"][\"doctor_id\"],\n            \"appointment_date\": appointment[\"appointment_date\"],\n            \"start_time\": appointment[\"start_time\"],\n            \"end_time\": appointment[\"end_time\"],\n            \"reason\": appointment[\"request\"][\"specialty\"],\n            \"status\": \"Confirmed\",\n            \"calendar_event_id\": \"\",\n            \"created_at\": \"2026-12-28T21:00:00+05:30\"\n        }\n    }\n\nreturn [{\"json\": result}]\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2896,
+        32
+      ],
+      "id": "a9934447-4999-4618-856a-500a46a07bc9",
+      "name": "prepare appointment record"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "MediConnect_Hospital_DB_up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1670233485,
+          "mode": "list",
+          "cachedResultName": "Appointments",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1670233485"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2448,
+        96
+      ],
+      "id": "f7e67c68-6dd1-4464-bd92-3b017d77b602",
+      "name": "Get Existing Appointments"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        2672,
+        32
+      ],
+      "id": "3ba637e4-6423-4b0a-8f5f-314def3f5f5b",
+      "name": "Merge appointment data"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "MediConnect_Hospital_DB_up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1670233485,
+          "mode": "list",
+          "cachedResultName": "Appointments",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1670233485"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "appointment_id": "={{ String($json.appointment_record.appointment_id).trim() }}",
+            "patient_id": "={{ $json.appointment_record.patient_id }}",
+            "doctor_id": "={{ $json.appointment_record.doctor_id }}",
+            "appointment_date": "={{ $json.appointment_record.appointment_date }}",
+            "start_time": "={{ $json.appointment_record.start_time }}",
+            "end_time": "={{ String($json.appointment_record.end_time).trim() }}",
+            "reason": "={{ $json.appointment_record.reason }}",
+            "status": "={{ $json.appointment_record.status }}",
+            "created_at": "={{ $json.appointment_record.created_at }}",
+            "calendar_event_id": "={{ String($json.appointment_record.calendar_event_id || \"\").trim() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "appointment_id",
+              "displayName": "appointment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "patient_id",
+              "displayName": "patient_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "doctor_id",
+              "displayName": "doctor_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "appointment_date",
+              "displayName": "appointment_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "start_time",
+              "displayName": "start_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "end_time",
+              "displayName": "end_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "calendar_event_id",
+              "displayName": "calendar_event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3120,
+        -48
+      ],
+      "id": "cb03d636-b2c6-45f0-8474-db7458b11526",
+      "name": "register appointment"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "\tMediConnect - Appointment Confirmed",
+        "message": "=<h2>Appointment Confirmed!</h2>\n\n<p>Dear Patient,</p>\n\n<p>Your appointment has been successfully booked with MediConnect.</p>\n\n<h3>Appointment Details</h3>\n\n<ul>\n  <li><b>Appointment ID:</b> {{ $json.appointment_id }}</li>\n  <li><b>Patient ID:</b> {{ $json.patient_id }}</li>\n  <li><b>Doctor ID:</b> {{ $json.doctor_id }}</li>\n  <li><b>Specialty:</b> {{ $json.reason }}</li>\n  <li><b>Date:</b> {{ $json.appointment_date }}</li>\n  <li><b>Start Time:</b> {{ $json.start_time }}</li>\n  <li><b>End Time:</b> {{ $json.end_time }}</li>\n</ul>\n\n<p>Thank you for choosing MediConnect!</p>\n<p>Regards,<br>MediConnect Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        3568,
+        32
+      ],
+      "id": "ffc9e631-7fd1-4ab9-880d-2db154268082",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        3344,
+        32
+      ],
+      "id": "b16a0461-50c8-4346-8937-8b93b0f24ca2",
+      "name": "MERGE REGISTER APPOINTMENT AND PREPARE APPOINTMENT"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Doctors": {
+      "main": [
+        [
+          {
+            "node": "merge doctors and schedules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedules": {
+      "main": [
+        [
+          {
+            "node": "merge doctors and schedules",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Patients": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Doctors",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Schedules",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Patients",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Appointments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "merge hospital data and request's",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        []
+      ]
+    },
+    "Appointments": {
+      "main": [
+        [
+          {
+            "node": "merge all data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "merge doctors and schedules": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "merge all data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "prepare hospital data": {
+      "main": [
+        [
+          {
+            "node": "validate appointment request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "merge all data": {
+      "main": [
+        [
+          {
+            "node": "merge hospital data and request's",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "merge hospital data and request's": {
+      "main": [
+        [
+          {
+            "node": "prepare hospital data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validate appointment request": {
+      "main": [
+        [
+          {
+            "node": "select appointment slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "select appointment slot": {
+      "main": [
+        [
+          {
+            "node": "Find Existing Patient",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Existing Patient": {
+      "main": [
+        [
+          {
+            "node": "Prepare Patient Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Patient Record": {
+      "main": [
+        [
+          {
+            "node": "New patient",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Register new patinet": {
+      "main": [
+        [
+          {
+            "node": "merge patient regestration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New patient": {
+      "main": [
+        [
+          {
+            "node": "Register new patinet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "merge patient regestration",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "merge patient regestration": {
+      "main": [
+        [
+          {
+            "node": "Get Existing Appointments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge appointment data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "prepare appointment record": {
+      "main": [
+        [
+          {
+            "node": "MERGE REGISTER APPOINTMENT AND PREPARE APPOINTMENT",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "register appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Appointments": {
+      "main": [
+        [
+          {
+            "node": "Merge appointment data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge appointment data": {
+      "main": [
+        [
+          {
+            "node": "prepare appointment record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "register appointment": {
+      "main": [
+        [
+          {
+            "node": "MERGE REGISTER APPOINTMENT AND PREPARE APPOINTMENT",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "MERGE REGISTER APPOINTMENT AND PREPARE APPOINTMENT": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {},
+  "nodeGroups": [],
+  "tags": []
+}
